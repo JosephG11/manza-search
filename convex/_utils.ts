@@ -51,6 +51,13 @@ export async function getConversationByConversationId({
   return conversation
 }
 
+export async function getOptionalUser(ctx: QueryCtx | MutationCtx) {
+  const identity = await ctx.auth.getUserIdentity()
+  if (!identity) return null
+
+  return await getUserByClerkId({ ctx, clerkId: identity.subject })
+}
+
 // Admins are listed by e-mail in the `ADMIN_EMAILS` Convex env var (comma-separated).
 // See docs/admins.md.
 export function isAdmin(user: Doc<'users'>) {
@@ -70,4 +77,26 @@ export async function requireAdmin(ctx: QueryCtx | MutationCtx) {
   }
 
   return user
+}
+
+const EDITOR_EMAIL_DOMAIN = '@monza.com'
+
+// Editors create content (articles, books). Editor = `@monza.com` e-mail or admin (RFC 008).
+export function isEditor(user: Doc<'users'>) {
+  return user.email.trim().toLowerCase().endsWith(EDITOR_EMAIL_DOMAIN) || isAdmin(user)
+}
+
+export async function requireEditor(ctx: QueryCtx | MutationCtx) {
+  const user = await getAuthenticatedUser(ctx)
+
+  if (!isEditor(user)) {
+    throw new ConvexError('Only editors can do this')
+  }
+
+  return user
+}
+
+// Only the author of a piece of content and admins can edit or delete it.
+export function canManageContent(user: Doc<'users'>, authorId: Id<'users'>) {
+  return user._id === authorId || isAdmin(user)
 }

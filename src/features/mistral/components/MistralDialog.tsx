@@ -1,26 +1,19 @@
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-  DialogTrigger,
-} from '@/components/ui/dialog'
-import { MistralButton } from './MistralButton'
-import { MistralChat } from './MistralChat'
+'use client'
+
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
+import { useMistralActions, useMistralOpen } from '@/stores/mistralStore'
 import { cn } from '@/utilities/ui'
+import { MistralChat } from './MistralChat'
 
+// Single AI dialog for the whole site, mounted in the frontend layout. Opened through
+// `useMistralActions().setOpen(true)` from the home block, QuiG and Storage (RFC 013).
 export function MistralDialog() {
+  const open = useMistralOpen()
+  const { setOpen } = useMistralActions()
+
   return (
-    <Dialog>
-      <DialogTrigger asChild>
-        <MistralButton />
-      </DialogTrigger>
-
-      <DialogTitle className="sr-only">Mistral</DialogTitle>
-      <DialogDescription className="sr-only">Mistral chat dialog content</DialogDescription>
-
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent
-        aria-description="Mistral chat dialog content"
         className={cn(
           'sm:px-6 md:h-[90%] md:max-w-[80%]',
           'h-full max-w-full px-0',
@@ -29,6 +22,8 @@ export function MistralDialog() {
         )}
         closeButtonStyles="text-white"
       >
+        <DialogTitle className="sr-only">Manza AI</DialogTitle>
+        <DialogDescription className="sr-only">Chat with the Manza AI</DialogDescription>
         <MistralChat />
       </DialogContent>
     </Dialog>

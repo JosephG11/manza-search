@@ -1,6 +1,6 @@
 # RFC 006 — Construtor de artigos e reporte por parágrafo
 
-Status: Draft · Prioridade: P2 (semana 2) · Esforço: ~5–7 dias · Bloqueio: dono explicar a página de artigos
+Status: Substituída pela RFC 009 (2026-11-30) · Prioridade: P2 (semana 2) · Esforço: ~5–7 dias · Bloqueio: dono explicar a página de artigos
 
 ## Contexto
 Hoje artigos vivem no Payload (`collections/Articles`, `src/features/articles`). Dono quer criar artigos dentro do app com blocos "Create new" em 6 a 10 estilos (texto, foto, duas imagens...) e reporte de erro por parágrafo, como as sugestões de mudança da Wikipedia.

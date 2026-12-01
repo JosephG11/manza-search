@@ -1,6 +1,6 @@
 # RFC 010 — Seção de ads nos artigos novos
 
-Status: Draft · Prioridade: P1 (depois do artigo) · Origem: reunião com Joseph em 2026-11-20 · Depende de: RFC 009
+Status: Implementado e testado logado (2026-11-30) · Prioridade: P1 (depois do artigo) · Origem: reunião com Joseph em 2026-11-20 · Depende de: RFC 009
 
 ## Contexto
 Os artigos criados pelo editor novo também precisam de ads. Joseph pediu para olhar o código de ads que já existe e copiar.
@@ -24,3 +24,4 @@ Artigo criado no editor novo mostra ads iguais aos artigos atuais.
 
 ## Decisões
 - 2026-11-30: gerenciar ads é ação de **admin** (`ADMIN_EMAILS`), não de editor (ver RFC 008).
+- 2026-11-30: implementado. Ads **globais** (o mesmo global `article-ads` do Payload), renderizados com `ArticleAdsContainer` logo depois da scope section, tanto na página quanto no editor.

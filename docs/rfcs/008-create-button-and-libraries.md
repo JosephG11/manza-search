@@ -1,6 +1,6 @@
 # RFC 008 — Botão "+" e bibliotecas de conteúdo
 
-Status: Draft · Prioridade: P1 (primeiro passo) · Origem: reunião com Joseph em 2026-11-20 · Prazo do lançamento: 2027-01-15
+Status: Implementado e testado logado (2026-11-30) · Prioridade: P1 (primeiro passo) · Origem: reunião com Joseph em 2026-11-20 · Prazo do lançamento: 2027-01-15
 
 ## Contexto
 Hoje cada artigo novo é "impresso" direto na página onde foi criado (jeito do Brian). Joseph quer um fluxo central: o editor cria o conteúdo uma vez, ele vai para uma biblioteca e pode ser vinculado em quantas páginas quiser sem refazer.
@@ -53,3 +53,4 @@ Editor vê "+", escolhe Article, cria e o artigo aparece na biblioteca e pode se
 - 2026-11-30: busca do pocket **só por título** (`searchIndex` do Convex).
 - 2026-11-30: conteúdo tem **draft/published**; só publicado aparece no pocket.
 - 2026-11-30: **Music** fica pós-lançamento; reservar só a opção no "+" (desabilitada) e o tipo no modelo.
+- 2026-11-30: implementado. "+" (Create) é o último item do QuiG (`src/features/moreOptions/components/CreateContentButton.tsx`), visível só para editor (`api.articles.viewerRole`). Create article → `/articles/new`; Create book → `/books/new`; Create music album desabilitado. Images fica fora do "+" por enquanto. Helpers `isEditor`, `requireEditor`, `canManageContent` em `convex/_utils.ts`. O vínculo item ↔ página ficou dentro de `articleSections.items` (container), sem tabela `contentLinks` separada.

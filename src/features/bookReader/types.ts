@@ -38,7 +38,7 @@ export type ReaderMobileMenuProps = ReaderMenuProps & BookNavigationState
 
 export type ReaderMenuAuthorBadgeProps = BookAuthor
 
-export type ReaderMenuBookmarkDropdownProps = PageState
+export type ReaderMenuBookmarkDropdownProps = PageState & { bookId: string }
 
 export type ReaderMenuInformationPopoverProps = BookInfo
 

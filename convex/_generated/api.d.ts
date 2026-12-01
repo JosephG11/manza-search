@@ -9,6 +9,8 @@
  */
 
 import type * as _utils from "../_utils.js";
+import type * as articles from "../articles.js";
+import type * as books from "../books.js";
 import type * as carousel from "../carousel.js";
 import type * as cleanupHistory from "../cleanupHistory.js";
 import type * as cleanupPinned from "../cleanupPinned.js";
@@ -26,6 +28,7 @@ import type * as indexBrowser from "../indexBrowser.js";
 import type * as indexCover from "../indexCover.js";
 import type * as indexLetter from "../indexLetter.js";
 import type * as indexMigration from "../indexMigration.js";
+import type * as lib_richText from "../lib/richText.js";
 import type * as linkStack from "../linkStack.js";
 import type * as list from "../list.js";
 import type * as lists from "../lists.js";
@@ -48,6 +51,8 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   _utils: typeof _utils;
+  articles: typeof articles;
+  books: typeof books;
   carousel: typeof carousel;
   cleanupHistory: typeof cleanupHistory;
   cleanupPinned: typeof cleanupPinned;
@@ -65,6 +70,7 @@ declare const fullApi: ApiFromModules<{
   indexCover: typeof indexCover;
   indexLetter: typeof indexLetter;
   indexMigration: typeof indexMigration;
+  "lib/richText": typeof lib_richText;
   linkStack: typeof linkStack;
   list: typeof list;
   lists: typeof lists;

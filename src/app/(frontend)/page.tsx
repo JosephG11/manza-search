@@ -13,7 +13,7 @@ import { getCachedGlobal } from '@/utilities/getGlobals'
 import { HomeMenu } from '@/features/home/components/HomeMenu'
 import { HomeWelcomeBanner } from '@/features/home/components/HomeWelcomeBanner'
 import { HomeSideBoxes } from '@/features/home/components/HomeSideBoxes'
-import { DictionaryButton } from '@/features/dictionary/components/DictionaryButton'
+import { HomeAiButton } from '@/features/mistral/components/HomeAiButton'
 import { HomeAd } from '@/features/home/components/HomeAd'
 import { cn } from '@/utilities/ui'
 import { SuggestedArticles } from '@/features/shared/components/SuggestedArticles'
@@ -56,7 +56,7 @@ export default async function Page() {
           </div>
 
           <div className="order-2 mt-4 flex w-auto flex-1 flex-row justify-around gap-2 xl:order-3 xl:flex-col xl:justify-normal">
-            <DictionaryButton />
+            <HomeAiButton />
 
             <div className="flex h-16 w-16 items-center justify-center rounded-primary border border-black bg-black sm:h-32 sm:w-32 xl:h-40 xl:w-40">
               <Image src="/svg/dice.svg" alt="Dice" width={75} height={75} className="invert" />

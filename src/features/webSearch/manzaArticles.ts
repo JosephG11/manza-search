@@ -1,9 +1,37 @@
 import 'server-only'
+import { unstable_rethrow } from 'next/navigation'
 import configPromise from '@payload-config'
+import { fetchQuery } from 'convex/nextjs'
 import { getPayload } from 'payload'
+import { api } from '../../../convex/_generated/api'
 import type { WebResult } from './types'
 
+// Published Monza (Convex) articles, matched by title.
+async function searchMonzaArticles(query: string, hostname: string): Promise<WebResult[]> {
+  try {
+    const articles = await fetchQuery(api.articles.searchPublished, { query, limit: 5 })
+    return articles.map((article) => ({
+      title: article.title,
+      url: `/articles/${article.slug}`,
+      description: '',
+      hostname,
+    }))
+  } catch (error) {
+    unstable_rethrow(error)
+    console.error('Manza article search failed:', error)
+    return []
+  }
+}
+
 export async function searchManzaArticles(query: string, hostname: string): Promise<WebResult[]> {
+  const [monza, payloadResults] = await Promise.all([
+    searchMonzaArticles(query, hostname),
+    searchPayloadArticles(query, hostname),
+  ])
+  return [...monza, ...payloadResults]
+}
+
+async function searchPayloadArticles(query: string, hostname: string): Promise<WebResult[]> {
   const payload = await getPayload({ config: configPromise })
 
   const articles = await payload.find({

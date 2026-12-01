@@ -1,6 +1,6 @@
 # RFC 001 — Mistral: chave de API e cota
 
-Status: Draft · Prioridade: P0 · Esforço: ~2h · Bloqueio: dono (pagamento/chave)
+Status: Substituída pela RFC 015 (2026-11-30) · Prioridade: P0 · Esforço: ~2h · Bloqueio: dono (pagamento/chave)
 
 ## Contexto
 `src/app/api/mistral-chat/route.ts` usa `@ai-sdk/mistral` com `mistral-small-latest` e lê `MISTRAL_API_KEY`.

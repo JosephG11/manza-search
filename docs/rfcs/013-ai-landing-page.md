@@ -1,6 +1,6 @@
 # RFC 013 — AI: novos pontos de entrada e landing page (desktop e mobile)
 
-Status: Draft · Prioridade: P1 (paralelo ao artigo) · Bloqueio: ícones do Joseph (mandados pelo LinkedIn)
+Status: Implementado e testado logado (2026-11-30) · Prioridade: P1 (paralelo ao artigo) · Bloqueio: ícones do Joseph (mandados pelo LinkedIn)
 Origem: reunião com Joseph em 2026-11-20 + vídeo `a.i_changes_v1` de 2026-11-22 ([transcrição](../transcripts/2026-11-22-ai-changes-video.md))
 
 ## Contexto
@@ -59,3 +59,4 @@ O chat da AI (Mistral) hoje é simples e, nas palavras do Joseph, "chato". Ele m
 ## Critério de pronto
 - Bloco da home e item do Storage abrem a AI com o ícone novo. O dicionário continua acessível pelo Storage. O QuiG usa o ícone novo. Itens do Storage com tamanho uniforme.
 - Ao abrir a AI aparece a start page com ícone, "Hello" e sugestões. Clicar numa sugestão preenche o input. Cores em azul claro. Versão mobile conforme o mockup.
+- 2026-11-30: fases 1–3 implementadas com **ícone provisório** (`src/features/mistral/components/AiIcon.tsx`; trocar só esse arquivo quando o Joseph mandar o asset). Bloco "D" da home → AI (`HomeAiButton`); dicionário e AI no Storage; QuiG usa o ícone novo; um único dialog da AI montado no layout (`stores/mistralStore`). Storage: ícones `size-14` e labels `text-2xl` (mesmo tamanho do título "Storage"). Start page com "My AI", ícone, "Hello" (no mobile, "Hello, ask Monza anything") e 5 sugestões que preenchem o input. Laranja trocado pelo token `secondary-blue`. Falta comparar com os mockups do Joseph.

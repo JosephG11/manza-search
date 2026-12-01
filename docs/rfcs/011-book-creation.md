@@ -1,6 +1,6 @@
 # RFC 011 — Criação de livros (Monza Studios)
 
-Status: Draft · Prioridade: P2 (depois de ads) · Depende de: RFC 008 (botão "+"), RFC 009 (editor + pocket)
+Status: Implementado e testado logado (2026-11-30) · Prioridade: P2 (depois de ads) · Depende de: RFC 008 (botão "+"), RFC 009 (editor + pocket)
 Origem: reunião com Joseph em 2026-11-20 + vídeo `manza_studios_v1` de 2026-11-22 ([transcrição](../transcripts/2026-11-22-manza-studios-video.md))
 
 ## Contexto
@@ -96,3 +96,4 @@ Editor clica "+" → Create book → Monza Studios → adiciona título, autor, 
 - 2026-11-30: **draft/published**; só publicado aparece no pocket.
 - 2026-11-30: **Information** na v1 só é guardado (texto livre + campos estruturados). Integração com o Mistral depois do lançamento.
 - 2026-11-30: permissões, referência, soft delete e busca por título: ver Decisões da RFC 008.
+- 2026-11-30: implementado. Convex `convex/books.ts` (`books`, `bookPages`). Monza Studios em `/books/new` e `/books/[id]/edit`: capa primeiro, depois páginas com o editor do artigo, imagem + legenda opcionais, título de capítulo vira anchor no seletor, S / I (texto + campos estruturados) e Shop (nome, link, preço). `toPayloadBook` adapta o livro Convex ao tipo `Book` do Payload, então o leitor, o download em PDF e o `BookCard` funcionam sem mudanças. Preview no leitor real. Livros publicados entram na aba Books do pocket junto com os do Payload. Bookmark agora persiste por livro (localStorage). `/books` lista os livros e `/books/[id]` mostra o card.

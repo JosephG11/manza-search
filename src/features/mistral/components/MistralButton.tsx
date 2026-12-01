@@ -1,10 +1,22 @@
-import { Bot } from 'lucide-react'
-import { MOMenuButton } from '../../moreOptions/components/MOMenuButton'
+'use client'
 
+import { MOMenuButton } from '../../moreOptions/components/MOMenuButton'
+import { useMistralActions } from '@/stores/mistralStore'
+import { AiIcon } from './AiIcon'
+
+// QuiG entry point to the AI.
 export function MistralButton({ ...props }) {
+  const { setOpen } = useMistralActions()
+
   return (
-    <MOMenuButton className="bg-[#fa520f]" aria-label="Open Mistral chat" {...props}>
-      <Bot className="size-6" />
+    <MOMenuButton
+      className="bg-secondary-blue"
+      aria-label="Open Manza AI"
+      title="AI"
+      onClick={() => setOpen(true)}
+      {...props}
+    >
+      <AiIcon className="size-7" />
     </MOMenuButton>
   )
 }

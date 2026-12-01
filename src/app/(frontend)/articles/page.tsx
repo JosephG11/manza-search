@@ -4,6 +4,7 @@ import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 import { Metadata } from 'next'
 import { ArticleArchive } from '@/features/articles/components/ArticleArchive'
+import { MonzaArticleList } from '@/features/monzaArticles/components/MonzaArticleList'
 
 export const dynamic = 'force-static'
 export const revalidate = 600
@@ -34,6 +35,8 @@ export default async function Page() {
           <h1>Articles</h1>
         </div>
       </div>
+
+      <MonzaArticleList />
 
       <div className="container">
         <ArticleArchive articles={articles.docs} />

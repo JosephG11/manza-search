@@ -1,6 +1,6 @@
 # RFC 009 — Criação de artigo no app (editor + pocket)
 
-Status: Draft · Prioridade: P1 (primeira entrega) · Prazo do lançamento: 2027-01-15
+Status: Implementado e testado logado (2026-11-30) · Prioridade: P1 (primeira entrega) · Prazo do lançamento: 2027-01-15
 Origem: reunião com Joseph em 2026-11-20 + vídeos de 2026-11-22: `create_article_v1` ([transcrição](../transcripts/2026-11-22-create-article-video.md)) e `sidebar_pt_2_v1` ([transcrição](../transcripts/2026-11-22-sidebar-pt2-video.md))
 Atualiza: RFC 006 · Depende de: RFC 008 (botão "+")
 
@@ -158,3 +158,4 @@ Usuário `@monza.com` clica "+" no QG → Create article → página em branco c
 - 2026-11-30: edição concorrente **ignorada na v1** (último a salvar ganha).
 - 2026-11-30: permissões, referência vs. cópia, soft delete, um tipo por container e busca por título: ver Decisões da RFC 008.
 - 2026-11-30: artigos Monza no A–Z do Scope com **selo "Monza"** no card.
+- 2026-11-30: fases 1–3 implementadas. Convex: `convex/articles.ts` (+ `convex/lib/richText.ts`, que sanitiza o JSON do Lexical e converte links para o formato do Payload). Rotas: `/articles/new`, `/articles/[slug]/edit` e `/articles/[slug]` (Convex primeiro, depois Payload). Imagens: upload assinado direto no Cloudinary (`/api/monza-articles/upload-signature`, só editor). Filo da scope section virou o ícone com o label "Filo", também nos artigos do Payload. PIN/SAVE/LIST de artigo Monza são guardados como `link` no Filo. Fase 2: Authors com lápis (qualquer editor se credita, admin remove), OVS no visual do Link Stack com lápis de admin, atalhos de seção na sidebar (botão de marcador em cada seção no editor). Fase 3: seção `container` (Articles ou Books, um tipo por container) + pocket (`src/features/pocket`, `/api/pocket`), lendo Convex e Payload. Seções Monza aparecem em `/articles`, no A–Z do Scope (com selo "Monza") e na busca do site. VIDS / Articles / SHOP continuam desabilitados (fase 4).

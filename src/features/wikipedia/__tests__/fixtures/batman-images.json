@@ -1,0 +1,534 @@
+{
+  "batchcomplete": "",
+  "query": {
+    "pages": {
+      "-1": {
+        "ns": 6,
+        "title": "File:Dragon-149393.svg",
+        "missing": "",
+        "known": "",
+        "imagerepository": "shared",
+        "imageinfo": [
+          {
+            "size": 3002,
+            "width": 512,
+            "height": 529,
+            "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Dragon-149393.svg/500px-Dragon-149393.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "thumbwidth": 400,
+            "thumbheight": 413,
+            "responsiveUrls": {
+              "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Dragon-149393.svg/960px-Dragon-149393.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            },
+            "thumbattribs": {
+              "src": "//thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Dragon-149393.svg/500px-Dragon-149393.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "decoding": "async",
+              "loading": "lazy",
+              "width": 400,
+              "height": 413,
+              "srcset": "//thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Dragon-149393.svg/960px-Dragon-149393.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+            },
+            "url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Dragon-149393.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:Dragon-149393.svg",
+            "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/49369633",
+            "extmetadata": {
+              "ImageDescription": {
+                "value": "dragon styled in homage to the <a href=\"https://en.wikipedia.org/wiki/en:chinese_dragon#In_popular_culture\" class=\"extiw\" title=\"w:en:chinese dragon\">Chinese tradition</a>",
+                "source": "commons-desc-page"
+              }
+            }
+          }
+        ]
+      },
+      "-2": {
+        "ns": 6,
+        "title": "File:USD205998.png",
+        "missing": "",
+        "known": "",
+        "imagerepository": "shared",
+        "imageinfo": [
+          {
+            "size": 55946,
+            "width": 1582,
+            "height": 1174,
+            "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/USD205998.png/500px-USD205998.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "thumbwidth": 400,
+            "thumbheight": 297,
+            "responsiveUrls": {
+              "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/USD205998.png/960px-USD205998.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            },
+            "thumbattribs": {
+              "src": "//thumb.wikimedia.org/wikipedia/commons/thumb/a/af/USD205998.png/500px-USD205998.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "decoding": "async",
+              "loading": "lazy",
+              "width": 400,
+              "height": 297,
+              "srcset": "//thumb.wikimedia.org/wikipedia/commons/thumb/a/af/USD205998.png/960px-USD205998.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+            },
+            "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/USD205998.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:USD205998.png",
+            "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/222965",
+            "extmetadata": {
+              "ImageDescription": {
+                "value": "Patent illustration of the <a href=\"https://en.wikipedia.org/wiki/Lincoln_Futura\" class=\"extiw\" title=\"en:Lincoln Futura\">Lincoln Futura</a>-based <a href=\"https://en.wikipedia.org/wiki/Batmobile#Batman_(1960s_film/television_series)\" class=\"extiw\" title=\"en:Batmobile\">Batmobile</a> built by <a href=\"https://en.wikipedia.org/wiki/George_Barris\" class=\"extiw\" title=\"en:George Barris\">George Barris</a> for the 1960s Batman television series. The patent was filed by George Barris on March 11, 1966, granted on October 18, 1966, and its designation is 205,998.",
+                "source": "commons-desc-page"
+              }
+            }
+          }
+        ]
+      },
+      "-3": {
+        "ns": 6,
+        "title": "File:Wiki letter w cropped.svg",
+        "missing": "",
+        "known": "",
+        "imagerepository": "shared",
+        "imageinfo": [
+          {
+            "size": 4586,
+            "width": 44,
+            "height": 31,
+            "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Wiki_letter_w_cropped.svg/500px-Wiki_letter_w_cropped.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "thumbwidth": 400,
+            "thumbheight": 282,
+            "responsiveUrls": {
+              "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Wiki_letter_w_cropped.svg/960px-Wiki_letter_w_cropped.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            },
+            "thumbattribs": {
+              "src": "//thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Wiki_letter_w_cropped.svg/500px-Wiki_letter_w_cropped.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "decoding": "async",
+              "loading": "lazy",
+              "width": 400,
+              "height": 282,
+              "srcset": "//thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Wiki_letter_w_cropped.svg/960px-Wiki_letter_w_cropped.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+            },
+            "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Wiki_letter_w_cropped.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:Wiki_letter_w_cropped.svg",
+            "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/12137102",
+            "extmetadata": {
+              "ImageDescription": {
+                "value": "Puzzle piece with the letter W from the Wikipedia logo.",
+                "source": "commons-desc-page"
+              }
+            }
+          }
+        ]
+      },
+      "-4": {
+        "ns": 6,
+        "title": "File:Wikidata-logo.svg",
+        "missing": "",
+        "known": "",
+        "imagerepository": "shared",
+        "imageinfo": [
+          {
+            "size": 621,
+            "width": 1050,
+            "height": 590,
+            "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Wikidata-logo.svg/500px-Wikidata-logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "thumbwidth": 400,
+            "thumbheight": 225,
+            "responsiveUrls": {
+              "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Wikidata-logo.svg/960px-Wikidata-logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            },
+            "thumbattribs": {
+              "src": "//thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Wikidata-logo.svg/500px-Wikidata-logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "decoding": "async",
+              "loading": "lazy",
+              "width": 400,
+              "height": 225,
+              "srcset": "//thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Wikidata-logo.svg/960px-Wikidata-logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+            },
+            "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Wikidata-logo.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:Wikidata-logo.svg",
+            "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/20650832",
+            "extmetadata": {
+              "ImageDescription": {
+                "value": "The Wikidata logo without text",
+                "source": "commons-desc-page"
+              }
+            }
+          }
+        ]
+      },
+      "-5": {
+        "ns": 6,
+        "title": "File:Wikipetan-manga.png",
+        "missing": "",
+        "known": "",
+        "imagerepository": "shared",
+        "imageinfo": [
+          {
+            "size": 122336,
+            "width": 525,
+            "height": 425,
+            "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Wikipetan-manga.png/500px-Wikipetan-manga.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "thumbwidth": 400,
+            "thumbheight": 324,
+            "responsiveUrls": {
+              "2": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Wikipetan-manga.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            },
+            "thumbattribs": {
+              "src": "//thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Wikipetan-manga.png/500px-Wikipetan-manga.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "decoding": "async",
+              "loading": "lazy",
+              "width": 400,
+              "height": 324,
+              "srcset": "//upload.wikimedia.org/wikipedia/commons/f/f7/Wikipetan-manga.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+            },
+            "url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Wikipetan-manga.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:Wikipetan-manga.png",
+            "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/15629307",
+            "extmetadata": {
+              "ImageDescription": {
+                "value": "<a href=\"//commons.wikimedia.org/wiki/Wikipe-tan\" class=\"mw-redirect\" title=\"Wikipe-tan\">Wikipe-tan</a> <a href=\"//commons.wikimedia.org/wiki/Manga\" class=\"mw-redirect\" title=\"Manga\">manga</a> <a href=\"//commons.wikimedia.org/wiki/Magazine\" class=\"mw-redirect\" title=\"Magazine\">magazine</a>",
+                "source": "commons-desc-page"
+              }
+            }
+          }
+        ]
+      },
+      "-6": {
+        "ns": 6,
+        "title": "File:Wikiquote-logo.svg",
+        "missing": "",
+        "known": "",
+        "imagerepository": "shared",
+        "imageinfo": [
+          {
+            "size": 1012,
+            "width": 300,
+            "height": 355,
+            "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Wikiquote-logo.svg/500px-Wikiquote-logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "thumbwidth": 400,
+            "thumbheight": 473,
+            "responsiveUrls": {
+              "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Wikiquote-logo.svg/960px-Wikiquote-logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            },
+            "thumbattribs": {
+              "src": "//thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Wikiquote-logo.svg/500px-Wikiquote-logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "decoding": "async",
+              "loading": "lazy",
+              "width": 400,
+              "height": 473,
+              "srcset": "//thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Wikiquote-logo.svg/960px-Wikiquote-logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+            },
+            "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Wikiquote-logo.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:Wikiquote-logo.svg",
+            "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/2922874",
+            "extmetadata": {
+              "ImageDescription": {
+                "value": "SVG version of the Wikiquote logo.",
+                "source": "commons-desc-page"
+              }
+            }
+          }
+        ]
+      },
+      "51191571": {
+        "pageid": 51191571,
+        "ns": 6,
+        "title": "File:Batman & Robin (Batman vol. 1 -9 Feb. 1942).jpg",
+        "imagerepository": "local",
+        "imageinfo": [
+          {
+            "size": 31437,
+            "width": 338,
+            "height": 298,
+            "thumburl": "https://upload.wikimedia.org/wikipedia/en/9/95/Batman_%26_Robin_%28Batman_vol._1_-9_Feb._1942%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "thumbwidth": 400,
+            "thumbheight": 353,
+            "thumbattribs": {
+              "src": "//upload.wikimedia.org/wikipedia/en/9/95/Batman_%26_Robin_%28Batman_vol._1_-9_Feb._1942%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+              "decoding": "async",
+              "loading": "lazy",
+              "width": 400,
+              "height": 353
+            },
+            "url": "https://upload.wikimedia.org/wikipedia/en/9/95/Batman_%26_Robin_%28Batman_vol._1_-9_Feb._1942%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+            "descriptionurl": "https://en.wikipedia.org/wiki/File:Batman_%26_Robin_(Batman_vol._1_-9_Feb._1942).jpg",
+            "descriptionshorturl": "https://en.wikipedia.org/wiki/Special:Redirect/page/51191571",
+            "extmetadata": []
+          }
+        ]
+      },
+      "73426853": {
+        "pageid": 73426853,
+        "ns": 6,
+        "title": "File:Batman Detective Comics 1000 Variant.jpg",
+        "imagerepository": "local",
+        "imageinfo": [
+          {
+            "size": 109664,
+            "width": 256,
+            "height": 389,
+            "thumburl": "https://upload.wikimedia.org/wikipedia/en/8/83/Batman_Detective_Comics_1000_Variant.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "thumbwidth": 400,
+            "thumbheight": 608,
+            "thumbattribs": {
+              "src": "//upload.wikimedia.org/wikipedia/en/8/83/Batman_Detective_Comics_1000_Variant.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+              "decoding": "async",
+              "loading": "lazy",
+              "width": 400,
+              "height": 608
+            },
+            "url": "https://upload.wikimedia.org/wikipedia/en/8/83/Batman_Detective_Comics_1000_Variant.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+            "descriptionurl": "https://en.wikipedia.org/wiki/File:Batman_Detective_Comics_1000_Variant.jpg",
+            "descriptionshorturl": "https://en.wikipedia.org/wiki/Special:Redirect/page/73426853",
+            "extmetadata": []
+          }
+        ]
+      },
+      "64796045": {
+        "pageid": 64796045,
+        "ns": 6,
+        "title": "File:Batman Infobox.jpg",
+        "imagerepository": "local",
+        "imageinfo": [
+          {
+            "size": 55884,
+            "width": 245,
+            "height": 406,
+            "thumburl": "https://upload.wikimedia.org/wikipedia/en/c/c7/Batman_Infobox.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "thumbwidth": 400,
+            "thumbheight": 663,
+            "thumbattribs": {
+              "src": "//upload.wikimedia.org/wikipedia/en/c/c7/Batman_Infobox.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+              "decoding": "async",
+              "loading": "lazy",
+              "width": 400,
+              "height": 663
+            },
+            "url": "https://upload.wikimedia.org/wikipedia/en/c/c7/Batman_Infobox.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+            "descriptionurl": "https://en.wikipedia.org/wiki/File:Batman_Infobox.jpg",
+            "descriptionshorturl": "https://en.wikipedia.org/wiki/Special:Redirect/page/64796045",
+            "extmetadata": []
+          }
+        ]
+      },
+      "53493997": {
+        "pageid": 53493997,
+        "ns": 6,
+        "title": "File:Bruce Wayne Concept Art.png",
+        "imagerepository": "local",
+        "imageinfo": [
+          {
+            "size": 118825,
+            "width": 421,
+            "height": 184,
+            "thumburl": "https://upload.wikimedia.org/wikipedia/en/5/5c/Bruce_Wayne_Concept_Art.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "thumbwidth": 400,
+            "thumbheight": 175,
+            "thumbattribs": {
+              "src": "//upload.wikimedia.org/wikipedia/en/5/5c/Bruce_Wayne_Concept_Art.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+              "decoding": "async",
+              "loading": "lazy",
+              "width": 400,
+              "height": 175
+            },
+            "url": "https://upload.wikimedia.org/wikipedia/en/5/5c/Bruce_Wayne_Concept_Art.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+            "descriptionurl": "https://en.wikipedia.org/wiki/File:Bruce_Wayne_Concept_Art.png",
+            "descriptionshorturl": "https://en.wikipedia.org/wiki/Special:Redirect/page/53493997",
+            "extmetadata": []
+          }
+        ]
+      },
+      "33285577": {
+        "pageid": 33285577,
+        "ns": 6,
+        "title": "File:Commons-logo.svg",
+        "imagerepository": "local",
+        "imageinfo": [
+          {
+            "size": 932,
+            "width": 1024,
+            "height": 1376,
+            "thumburl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/4a/Commons-logo.svg/500px-Commons-logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "thumbwidth": 400,
+            "thumbheight": 538,
+            "responsiveUrls": {
+              "2": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/4a/Commons-logo.svg/960px-Commons-logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            },
+            "thumbattribs": {
+              "src": "//thumb.wikimedia.org/wikipedia/en/thumb/4/4a/Commons-logo.svg/500px-Commons-logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "decoding": "async",
+              "loading": "lazy",
+              "width": 400,
+              "height": 538,
+              "srcset": "//thumb.wikimedia.org/wikipedia/en/thumb/4/4a/Commons-logo.svg/960px-Commons-logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+            },
+            "url": "https://upload.wikimedia.org/wikipedia/en/4/4a/Commons-logo.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+            "descriptionurl": "https://en.wikipedia.org/wiki/File:Commons-logo.svg",
+            "descriptionshorturl": "https://en.wikipedia.org/wiki/Special:Redirect/page/33285577",
+            "extmetadata": []
+          }
+        ]
+      },
+      "33285428": {
+        "pageid": 33285428,
+        "ns": 6,
+        "title": "File:Flag of the United States.svg",
+        "imagerepository": "local",
+        "imageinfo": [
+          {
+            "size": 823,
+            "width": 1235,
+            "height": 650,
+            "thumburl": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a4/Flag_of_the_United_States.svg/500px-Flag_of_the_United_States.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "thumbwidth": 400,
+            "thumbheight": 211,
+            "responsiveUrls": {
+              "2": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a4/Flag_of_the_United_States.svg/960px-Flag_of_the_United_States.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            },
+            "thumbattribs": {
+              "src": "//thumb.wikimedia.org/wikipedia/en/thumb/a/a4/Flag_of_the_United_States.svg/500px-Flag_of_the_United_States.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "decoding": "async",
+              "loading": "lazy",
+              "width": 400,
+              "height": 211,
+              "srcset": "//thumb.wikimedia.org/wikipedia/en/thumb/a/a4/Flag_of_the_United_States.svg/960px-Flag_of_the_United_States.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+            },
+            "url": "https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+            "descriptionurl": "https://en.wikipedia.org/wiki/File:Flag_of_the_United_States.svg",
+            "descriptionshorturl": "https://en.wikipedia.org/wiki/Special:Redirect/page/33285428",
+            "extmetadata": []
+          }
+        ]
+      },
+      "61571911": {
+        "pageid": 61571911,
+        "ns": 6,
+        "title": "File:OOjs UI icon edit-ltr-progressive.svg",
+        "imagerepository": "local",
+        "imageinfo": [
+          {
+            "size": 349,
+            "width": 20,
+            "height": 20,
+            "thumburl": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/500px-OOjs_UI_icon_edit-ltr-progressive.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "thumbwidth": 400,
+            "thumbheight": 400,
+            "responsiveUrls": {
+              "2": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/960px-OOjs_UI_icon_edit-ltr-progressive.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            },
+            "thumbattribs": {
+              "src": "//thumb.wikimedia.org/wikipedia/en/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/500px-OOjs_UI_icon_edit-ltr-progressive.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "decoding": "async",
+              "loading": "lazy",
+              "width": 400,
+              "height": 400,
+              "srcset": "//thumb.wikimedia.org/wikipedia/en/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/960px-OOjs_UI_icon_edit-ltr-progressive.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+            },
+            "url": "https://upload.wikimedia.org/wikipedia/en/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+            "descriptionurl": "https://en.wikipedia.org/wiki/File:OOjs_UI_icon_edit-ltr-progressive.svg",
+            "descriptionshorturl": "https://en.wikipedia.org/wiki/Special:Redirect/page/61571911",
+            "extmetadata": {
+              "ImageDescription": {
+                "value": "<p>English: <span lang=\"en\">An icon from the OOjs UI MediaWiki lib.</span>\n</p>",
+                "source": "commons-desc-page"
+              }
+            }
+          }
+        ]
+      },
+      "59040081": {
+        "pageid": 59040081,
+        "ns": 6,
+        "title": "File:Semi-protection-shackle.svg",
+        "imagerepository": "local",
+        "imageinfo": [
+          {
+            "size": 728,
+            "width": 512,
+            "height": 512,
+            "thumburl": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/1b/Semi-protection-shackle.svg/500px-Semi-protection-shackle.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "thumbwidth": 400,
+            "thumbheight": 400,
+            "responsiveUrls": {
+              "2": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/1b/Semi-protection-shackle.svg/960px-Semi-protection-shackle.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            },
+            "thumbattribs": {
+              "src": "//thumb.wikimedia.org/wikipedia/en/thumb/1/1b/Semi-protection-shackle.svg/500px-Semi-protection-shackle.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "decoding": "async",
+              "loading": "lazy",
+              "width": 400,
+              "height": 400,
+              "srcset": "//thumb.wikimedia.org/wikipedia/en/thumb/1/1b/Semi-protection-shackle.svg/960px-Semi-protection-shackle.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+            },
+            "url": "https://upload.wikimedia.org/wikipedia/en/1/1b/Semi-protection-shackle.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+            "descriptionurl": "https://en.wikipedia.org/wiki/File:Semi-protection-shackle.svg",
+            "descriptionshorturl": "https://en.wikipedia.org/wiki/Special:Redirect/page/59040081",
+            "extmetadata": {
+              "ImageDescription": {
+                "value": "<p>English: <span lang=\"en\"><a href=\"//en.wikipedia.org/wiki/Wikipedia:Semiprotection\" class=\"mw-redirect\" title=\"Wikipedia:Semiprotection\">Semi-protection</a> lock with grey shackle</span>\n</p>",
+                "source": "commons-desc-page"
+              }
+            }
+          }
+        ]
+      },
+      "66657667": {
+        "pageid": 66657667,
+        "ns": 6,
+        "title": "File:Symbol category class.svg",
+        "imagerepository": "local",
+        "imageinfo": [
+          {
+            "size": 2923,
+            "width": 180,
+            "height": 185,
+            "thumburl": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/96/Symbol_category_class.svg/500px-Symbol_category_class.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "thumbwidth": 400,
+            "thumbheight": 411,
+            "responsiveUrls": {
+              "2": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/96/Symbol_category_class.svg/960px-Symbol_category_class.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            },
+            "thumbattribs": {
+              "src": "//thumb.wikimedia.org/wikipedia/en/thumb/9/96/Symbol_category_class.svg/500px-Symbol_category_class.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "decoding": "async",
+              "loading": "lazy",
+              "width": 400,
+              "height": 411,
+              "srcset": "//thumb.wikimedia.org/wikipedia/en/thumb/9/96/Symbol_category_class.svg/960px-Symbol_category_class.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+            },
+            "url": "https://upload.wikimedia.org/wikipedia/en/9/96/Symbol_category_class.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+            "descriptionurl": "https://en.wikipedia.org/wiki/File:Symbol_category_class.svg",
+            "descriptionshorturl": "https://en.wikipedia.org/wiki/Special:Redirect/page/66657667",
+            "extmetadata": {
+              "ImageDescription": {
+                "value": "<p>Symbol for Category-Class on the English Wikipedia\n</p>",
+                "source": "commons-desc-page"
+              }
+            }
+          }
+        ]
+      },
+      "53945001": {
+        "pageid": 53945001,
+        "ns": 6,
+        "title": "File:Thomas Wayne 1939.png",
+        "imagerepository": "local",
+        "imageinfo": [
+          {
+            "size": 180447,
+            "width": 372,
+            "height": 261,
+            "thumburl": "https://upload.wikimedia.org/wikipedia/en/c/cd/Thomas_Wayne_1939.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "thumbwidth": 400,
+            "thumbheight": 281,
+            "thumbattribs": {
+              "src": "//upload.wikimedia.org/wikipedia/en/c/cd/Thomas_Wayne_1939.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+              "decoding": "async",
+              "loading": "lazy",
+              "width": 400,
+              "height": 281
+            },
+            "url": "https://upload.wikimedia.org/wikipedia/en/c/cd/Thomas_Wayne_1939.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+            "descriptionurl": "https://en.wikipedia.org/wiki/File:Thomas_Wayne_1939.png",
+            "descriptionshorturl": "https://en.wikipedia.org/wiki/Special:Redirect/page/53945001",
+            "extmetadata": []
+          }
+        ]
+      }
+    }
+  }
+}

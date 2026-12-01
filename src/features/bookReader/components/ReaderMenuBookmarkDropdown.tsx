@@ -1,7 +1,7 @@
 'use client'
 
 import { Bookmark } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ReaderMenuButton } from '@/features/bookReader/components/ReaderMenuButton'
 import {
   DropdownMenu,
@@ -15,11 +15,41 @@ import { cn } from '@/utilities/ui'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { ReaderMenuBookmarkDropdownProps } from '../types'
 
+const storageKey = (bookId: string) => `book-bookmark:${bookId}`
+
+// The bookmark used to live in component state, so it was lost whenever the reader (or the
+// mobile menu) closed. It's now kept per book in localStorage (RFC 011).
+function useBookmark(bookId: string) {
+  const [bookmarkedPage, setBookmarkedPageState] = useState<null | number>(null)
+
+  useEffect(() => {
+    try {
+      const stored = window.localStorage.getItem(storageKey(bookId))
+      setBookmarkedPageState(stored === null ? null : Number(stored))
+    } catch {
+      // Storage unavailable (private mode): keep the in-memory bookmark only.
+    }
+  }, [bookId])
+
+  function setBookmarkedPage(page: number | null) {
+    setBookmarkedPageState(page)
+    try {
+      if (page === null) window.localStorage.removeItem(storageKey(bookId))
+      else window.localStorage.setItem(storageKey(bookId), String(page))
+    } catch {
+      // ignore
+    }
+  }
+
+  return [bookmarkedPage, setBookmarkedPage] as const
+}
+
 export function ReaderMenuBookmarkDropdown({
+  bookId,
   currentPage,
   setCurrentPage,
 }: ReaderMenuBookmarkDropdownProps) {
-  const [bookmarkedPage, setBookmarkedPage] = useState<null | number>(null)
+  const [bookmarkedPage, setBookmarkedPage] = useBookmark(bookId)
 
   return (
     <DropdownMenu>

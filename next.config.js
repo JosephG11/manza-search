@@ -28,6 +28,10 @@ const nextConfig = {
   },
   reactStrictMode: true,
   redirects,
+  // Load the Cloudinary SDK from node_modules at runtime instead of bundling it. When bundled,
+  // the minifier could hoist it into a shared chunk scope with another module under the same
+  // name, breaking the Payload Cloudinary adapter (`v2.config is not a function`) at boot.
+  serverExternalPackages: ['cloudinary'],
   webpack: (config, { isServer }) => {
     if (!isServer) {
       // Ensure that all imports of 'yjs' resolve to the same instance

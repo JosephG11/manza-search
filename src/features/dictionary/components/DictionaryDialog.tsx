@@ -7,9 +7,7 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from '@/components/ui/dialog'
-import { Button } from '@/components/ui/button'
 import { SearchIcon } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { api } from '@/lib/api'
@@ -19,9 +17,13 @@ import DefinitionFetching from './DefinitionFetching'
 
 import { errorMessage } from '@/utilities/errorMessage'
 import { DictionaryEntry } from '../types'
-import { DictionaryIcon } from '@/components/site-icons'
+import { useDictionaryActions, useDictionaryOpen } from '@/stores/dictionaryStore'
 
-export function DictionaryButton() {
+// Site-wide dictionary dialog (mounted in the layout). Since RFC 013 it opens from the Storage
+// menu; the home block that used to open it now opens the AI.
+export function DictionaryDialog() {
+  const open = useDictionaryOpen()
+  const { setOpen } = useDictionaryActions()
   const [definitions, setDefinitions] = useState<DictionaryEntry[]>([])
   const [value, setValue] = useState('')
   const [isFetching, setIsFetching] = useState<boolean>(false)
@@ -56,15 +58,7 @@ export function DictionaryButton() {
   }
 
   return (
-    <Dialog>
-      <DialogTrigger asChild>
-        <Button
-          aria-label="Open dictionary"
-          className="flex h-16 w-16 items-center justify-center rounded-primary border border-black bg-menu-red hover:bg-black sm:h-32 sm:w-32 xl:h-40 xl:w-40"
-        >
-          <DictionaryIcon className="h-16 w-16 text-white" />
-        </Button>
-      </DialogTrigger>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent className="border-4 border-black bg-menu" closeButtonStyles="text-white">
         <DialogHeader>
           <DialogTitle className="font-serif text-white">Dictionary</DialogTitle>

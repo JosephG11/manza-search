@@ -12,6 +12,8 @@ import { ToolboxSlot } from '@/features/shared/components/ToolboxSlot'
 import { FiloDialogGate } from '@/features/filo/FiloDialogGate'
 import { DashboardDialog } from '@/features/dashboard/components/DashboardDialog'
 import { LinkStackDialogGate } from '@/features/linkStack/components/LinkStackDialogGate'
+import { MistralDialog } from '@/features/mistral/components/MistralDialog'
+import { DictionaryDialog } from '@/features/dictionary/components/DictionaryDialog'
 import { Providers } from '@/providers'
 import { InitTheme } from '@/providers/Theme/InitTheme'
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
@@ -47,6 +49,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <FiloDialogGate />
           <DashboardDialog />
           <LinkStackDialogGate />
+          <MistralDialog />
+          <DictionaryDialog />
           <Footer />
         </body>
       </html>

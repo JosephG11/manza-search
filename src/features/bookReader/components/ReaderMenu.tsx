@@ -50,7 +50,11 @@ export function ReaderMenu({
           chapters={chaptersOnly}
         />
 
-        <ReaderMenuBookmarkDropdown currentPage={currentPage} setCurrentPage={setCurrentPage} />
+        <ReaderMenuBookmarkDropdown
+          bookId={book.id}
+          currentPage={currentPage}
+          setCurrentPage={setCurrentPage}
+        />
 
         <ReaderMenuTextEnlargeButton textEnlarge={textEnlarge} setTextEnlarge={setTextEnlarge} />
 
@@ -102,7 +106,11 @@ export function ReaderMobileMenu({
         <div className="flex items-center justify-between">
           <ReaderMenuSummaryPopover summary={summary} />
           <ReaderMenuInformationPopover information={information} />
-          <ReaderMenuBookmarkDropdown currentPage={currentPage} setCurrentPage={setCurrentPage} />
+          <ReaderMenuBookmarkDropdown
+            bookId={book.id}
+            currentPage={currentPage}
+            setCurrentPage={setCurrentPage}
+          />
           <ReaderMenuTextEnlargeButton textEnlarge={textEnlarge} setTextEnlarge={setTextEnlarge} />
           <ReaderDownloadButton book={book} />
         </div>

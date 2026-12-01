@@ -1,7 +1,17 @@
 import { defineSchema, defineTable } from 'convex/server'
 import { v } from 'convex/values'
 import {
+  articleAuthorValidator,
+  articleSectionTypeValidator,
+  articleSidebarLinkValidator,
+  bookMetaValidator,
+  bookShopValidator,
+  articleSourceValidator,
   cityValidator,
+  cloudinaryImageValidator,
+  containerItemKindValidator,
+  containerItemValidator,
+  contentStatusValidator,
   contentTypeValidator,
   externalContentValidator,
   indexSectionValidator,
@@ -153,4 +163,66 @@ export default defineSchema({
     storageId: v.id('_storage'),
     createdBy: v.id('users'),
   }).index('by_section', ['section']),
+  // Monza articles (RFC 009). Payload articles keep living in Mongo; /articles/[slug] reads
+  // Convex first, then Payload. Slugs are unique across both sources.
+  articles: defineTable({
+    title: v.string(),
+    titleLower: v.string(),
+    letter: v.string(), // first letter of the title, A–Z or '#', for the Scope index
+    slug: v.string(),
+    authorId: v.id('users'),
+    status: contentStatusValidator,
+    hero: v.optional(cloudinaryImageValidator),
+    authors: v.array(articleAuthorValidator),
+    sources: v.array(articleSourceValidator),
+    sidebarLinks: v.array(articleSidebarLinkValidator),
+    updatedAt: v.number(),
+    publishedAt: v.optional(v.number()),
+    deletedAt: v.optional(v.number()),
+  })
+    .index('by_slug', ['slug'])
+    .index('by_author', ['authorId', 'updatedAt'])
+    .index('by_status_updated', ['status', 'deletedAt', 'updatedAt'])
+    .index('by_status_letter', ['status', 'deletedAt', 'letter', 'titleLower'])
+    .searchIndex('search_title', { searchField: 'title', filterFields: ['status', 'deletedAt'] }),
+  articleSections: defineTable({
+    articleId: v.id('articles'),
+    key: v.string(), // stable id used for anchors (TBL, table of contents, sidebar shortcuts)
+    order: v.number(),
+    label: v.string(),
+    type: articleSectionTypeValidator,
+    content: v.optional(v.any()), // Lexical JSON in Payload's format, sanitized on save
+    images: v.optional(v.array(cloudinaryImageValidator)),
+    containerKind: v.optional(containerItemKindValidator),
+    items: v.optional(v.array(containerItemValidator)),
+  }).index('by_article_order', ['articleId', 'order']),
+  // Monza books (RFC 011), written in Monza Studios. Payload books keep living in Mongo.
+  books: defineTable({
+    title: v.string(),
+    titleLower: v.string(),
+    authorId: v.id('users'),
+    authorName: v.string(),
+    authorImage: v.optional(cloudinaryImageValidator),
+    summary: v.optional(v.string()),
+    information: v.optional(v.string()), // free text shown in "I"; future Mistral context
+    meta: v.optional(bookMetaValidator),
+    cover: v.optional(cloudinaryImageValidator),
+    shop: v.optional(bookShopValidator),
+    status: contentStatusValidator,
+    updatedAt: v.number(),
+    publishedAt: v.optional(v.number()),
+    deletedAt: v.optional(v.number()),
+  })
+    .index('by_author', ['authorId', 'updatedAt'])
+    .index('by_status_updated', ['status', 'deletedAt', 'updatedAt'])
+    .searchIndex('search_title', { searchField: 'title', filterFields: ['status', 'deletedAt'] }),
+  bookPages: defineTable({
+    bookId: v.id('books'),
+    key: v.string(),
+    order: v.number(), // page number = position + 1
+    chapterTitle: v.optional(v.string()), // starts a chapter and becomes an anchor
+    content: v.optional(v.any()), // Lexical JSON (Payload shape), sanitized on save
+    image: v.optional(cloudinaryImageValidator),
+    caption: v.optional(v.string()),
+  }).index('by_book_order', ['bookId', 'order']),
 })

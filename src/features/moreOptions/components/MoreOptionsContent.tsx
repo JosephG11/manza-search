@@ -8,11 +8,12 @@ import { PopoverContent } from '@/components/ui/popover'
 import { MOMenuButton } from './MOMenuButton'
 import { Messenger } from '@/features/messenger/components/Messenger'
 import { Calendar } from '@/features/calendar/components/Calendar'
-import { MistralDialog } from '@/features/mistral/components/MistralDialog'
+import { MistralButton } from '@/features/mistral/components/MistralButton'
 import { LinkStackButton } from '@/features/linkStack/components/LinkStackButton'
 import { Panel } from '@/features/shared/components/PanelTitle'
 import { DashboardButton } from './DashboardButton'
 import { FiloButton } from './FiloButton'
+import { CreateContentButton } from './CreateContentButton'
 
 export function MoreOptionsContent() {
   const { isMobileSM } = useBreakpoint()
@@ -32,10 +33,11 @@ export function MoreOptionsContent() {
     <MOMenuButton key="k" className="bg-[#006c00]" aria-label="Explore">
       <StepForward className="size-6" />
     </MOMenuButton>,
-    <MistralDialog key="mistral" />,
+    <MistralButton key="mistral" />,
     <DashboardButton key="dashboard" />,
     <FiloButton key="filo" />,
     <LinkStackButton key="linkStack" />,
+    <CreateContentButton key="create" />,
   ]
 
   return (
