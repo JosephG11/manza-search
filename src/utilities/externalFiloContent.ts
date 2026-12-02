@@ -43,10 +43,11 @@ export async function resolveFiloRows(
       const payloadContent = payloadIds.length ? await loaders.loadPayload(type, payloadIds) : []
       const convexContent: FiloContent[] = []
       if (type !== 'image') {
-        // The existing published-summary queries resolve at most 100 IDs per call.
-        for (let offset = 0; offset < convexIds.length; offset += 100) {
+        // Articles resolve at most 100 summaries; full books resolve at most 50.
+        const batchSize = type === 'book' ? 50 : 100
+        for (let offset = 0; offset < convexIds.length; offset += batchSize) {
           convexContent.push(
-            ...(await loaders.loadConvex(type, convexIds.slice(offset, offset + 100))),
+            ...(await loaders.loadConvex(type, convexIds.slice(offset, offset + batchSize))),
           )
         }
       }

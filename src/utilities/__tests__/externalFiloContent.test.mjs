@@ -94,3 +94,20 @@ test('deduplicates reads and batches Convex lookups to respect the 100-item quer
   assert.deepEqual(batches, [100, 1])
   assert.equal(result.length, 101)
 })
+
+test('full book reads use the lower 50-item query cap', async () => {
+  const batches = []
+  const rows = Array.from({ length: 51 }, (_, i) => ({
+    contentId: `book-${i}`,
+    contentType: 'book',
+  }))
+  const result = await resolveFiloRows(rows, {
+    loadPayload: async () => assert.fail('unexpected MongoDB query'),
+    loadConvex: async (type, batch) => {
+      batches.push(batch.length)
+      return batch.map((id) => ({ id, type: 'book' }))
+    },
+  })
+  assert.deepEqual(batches, [50, 1])
+  assert.equal(result.length, 51)
+})
