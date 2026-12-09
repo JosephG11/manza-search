@@ -9,7 +9,9 @@
  */
 
 import type * as _utils from "../_utils.js";
+import type * as albums from "../albums.js";
 import type * as articles from "../articles.js";
+import type * as badges from "../badges.js";
 import type * as books from "../books.js";
 import type * as carousel from "../carousel.js";
 import type * as cleanupHistory from "../cleanupHistory.js";
@@ -34,6 +36,7 @@ import type * as list from "../list.js";
 import type * as lists from "../lists.js";
 import type * as message from "../message.js";
 import type * as messages from "../messages.js";
+import type * as myMusic from "../myMusic.js";
 import type * as pin from "../pin.js";
 import type * as pins from "../pins.js";
 import type * as request from "../request.js";
@@ -51,7 +54,9 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   _utils: typeof _utils;
+  albums: typeof albums;
   articles: typeof articles;
+  badges: typeof badges;
   books: typeof books;
   carousel: typeof carousel;
   cleanupHistory: typeof cleanupHistory;
@@ -76,6 +81,7 @@ declare const fullApi: ApiFromModules<{
   lists: typeof lists;
   message: typeof message;
   messages: typeof messages;
+  myMusic: typeof myMusic;
   pin: typeof pin;
   pins: typeof pins;
   request: typeof request;

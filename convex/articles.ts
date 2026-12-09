@@ -242,6 +242,27 @@ export const listPublished = query({
   },
 })
 
+const RECENT_DAYS = 30
+const DAY_MS = 24 * 60 * 60 * 1000
+
+// "Recently added" on /articles: published in the last 30 days, newest first. After 30 days an
+// article only shows under its letter.
+export const listRecent = query({
+  args: {},
+  handler: async (ctx) => {
+    const since = Date.now() - RECENT_DAYS * DAY_MS
+    const articles = await ctx.db
+      .query('articles')
+      .withIndex('by_status_published', (q) =>
+        q.eq('status', 'published').eq('deletedAt', undefined).gte('publishedAt', since),
+      )
+      .order('desc')
+      .take(100)
+
+    return articles.map(toSummary)
+  },
+})
+
 // Published articles whose title starts with `letter`, alphabetically (Scope A–Z).
 export const listByLetter = query({
   args: { letter: v.string() },

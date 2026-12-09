@@ -4,9 +4,10 @@ import { fetchQuery } from 'convex/nextjs'
 import { NextResponse } from 'next/server'
 import { api } from '../../../../../convex/_generated/api'
 
-// Signs a direct browser → Cloudinary upload for Monza content images. Only editors get a
-// signature, so the API secret never leaves the server and nobody else can upload.
-const UPLOAD_FOLDER = 'monza-articles'
+// Signs a direct browser → Cloudinary upload for Monza content (images, and MP3s for albums).
+// Only editors get a signature, so the API secret never leaves the server and nobody else can
+// upload. The folder is chosen here, never by the browser.
+const UPLOAD_FOLDERS = { image: 'monza-articles', audio: 'monza-music' } as const
 
 // Cloudinary's signature: SHA-1 of the alphabetically sorted params plus the API secret.
 // Done by hand on purpose: importing the `cloudinary` SDK here changed how it gets bundled and
@@ -16,10 +17,12 @@ function signParams(params: Record<string, string | number>, apiSecret: string) 
     .sort()
     .map((key) => `${key}=${params[key]}`)
     .join('&')
-  return createHash('sha1').update(toSign + apiSecret).digest('hex')
+  return createHash('sha1')
+    .update(toSign + apiSecret)
+    .digest('hex')
 }
 
-export async function POST() {
+export async function POST(request: Request) {
   const { userId, getToken } = await auth()
   if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
@@ -37,8 +40,14 @@ export async function POST() {
 
   if (!role.isEditor) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
 
+  const body: unknown = await request.json().catch(() => null)
+  const kind =
+    body && typeof body === 'object' && (body as { kind?: unknown }).kind === 'audio'
+      ? 'audio'
+      : 'image'
+
   const timestamp = Math.round(Date.now() / 1000)
-  const params = { folder: UPLOAD_FOLDER, timestamp }
+  const params = { folder: UPLOAD_FOLDERS[kind], timestamp }
   const signature = signParams(params, apiSecret)
 
   return NextResponse.json({ ...params, signature, apiKey, cloudName })

@@ -1,10 +1,10 @@
-import React from 'react'
+import React, { Suspense } from 'react'
 import PageClient from './page.client'
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 import { Metadata } from 'next'
 import { ArticleArchive } from '@/features/articles/components/ArticleArchive'
-import { MonzaArticleList } from '@/features/monzaArticles/components/MonzaArticleList'
+import { MonzaArticleIndex } from '@/features/monzaArticles/components/MonzaArticleIndex'
 
 export const dynamic = 'force-static'
 export const revalidate = 600
@@ -30,15 +30,17 @@ export default async function Page() {
   return (
     <div className="pb-24 pt-24">
       <PageClient />
-      <div className="container mb-16">
+      <div className="container mb-16 lg:pl-32">
         <div className="prose max-w-none">
           <h1>Articles</h1>
         </div>
       </div>
 
-      <MonzaArticleList />
+      <Suspense>
+        <MonzaArticleIndex />
+      </Suspense>
 
-      <div className="container">
+      <div className="container lg:pl-32">
         <ArticleArchive articles={articles.docs} />
       </div>
     </div>
