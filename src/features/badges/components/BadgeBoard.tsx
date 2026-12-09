@@ -3,12 +3,11 @@
 import React, { useState } from 'react'
 import Link from 'next/link'
 import { useQuery } from 'convex/react'
-import { ArrowLeft, ArrowRight, Check, Pencil, Plus, Trash2, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, ImageIcon, Pencil, Plus, Trash2, X } from 'lucide-react'
 import { toast } from 'sonner'
 import { Spinner } from '@/components/ui/spinner'
 import { getErrorMessage } from '@/features/indexBrowser/errors'
 import type { IndexSection } from '@/features/indexBrowser/types'
-import { ImagePlaceholder } from '@/features/shared/components/ImagePlaceholder'
 import { useMutationState } from '@/hooks/useMutationState'
 import { cn } from '@/utilities/ui'
 import type { FunctionReturnType } from 'convex/server'
@@ -101,7 +100,9 @@ function BadgeTile({
             onError={() => setCoverFailed(true)}
           />
         ) : (
-          <ImagePlaceholder />
+          <span className="flex size-full items-center justify-center text-neutral-400">
+            <ImageIcon className="size-1/2" aria-hidden />
+          </span>
         )}
       </span>
       <span className="mt-1 line-clamp-2 block text-center font-serif text-xs leading-tight text-white">

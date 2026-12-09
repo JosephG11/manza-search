@@ -1,6 +1,6 @@
 # Roadmap Monza: lançamento em 2027-01-15
 
-Atualizado em 2026-11-30. Ordem de implementação de todas as RFCs. As decisões de arquitetura ficam na seção "Decisões" de cada RFC.
+Atualizado em 2026-12-09. Ordem de implementação de todas as RFCs. As decisões de arquitetura ficam na seção "Decisões" de cada RFC.
 
 Legenda de status: **Feito** · **A fazer** · **Aguardando** (depende de terceiro) · **Substituída** · **Pós-lançamento**
 
@@ -18,6 +18,8 @@ Legenda de status: **Feito** · **A fazer** · **Aguardando** (depende de tercei
 | 8 | [013](rfcs/013-ai-landing-page.md) fases 2–3 | Start page da AI com sugestões, azul claro, versão mobile | ~2 dias | Implementado (2026-11-30); mockups do Joseph ainda não comparados | 4 |
 | 9 | [014](rfcs/014-fix-signin.md) | Corrigir sign-in em produção (Google e senha) + regra de editor/admin | ~0,5–1 dia | Aguardando (reunião com Joseph) | Acesso ao Clerk de produção |
 | 10 | [015](rfcs/015-mistral-api-key-env.md) | `MISTRAL_API_KEY` em produção | ~1h | Aguardando (reunião com Joseph) | Joseph assinar o Mistral |
+| 11 | [017](rfcs/017-badges-and-recently-added.md) | Articles no formato Scope com "Recently added" (30 dias); badges no lugar do A–Z em IMG, LIT, Sound, Art, Travel e H&W | ~1–2 dias | Implementado (2026-12-09); badges e edição ainda não testados logado | 2 |
+| 12 | [016](rfcs/016-music-albums.md) | Álbuns de música no Manza Studios, pop-up DL/RI/SH, P/D/S, My music no Filo, player flutuante | ~3–4 dias | Implementado (2026-12-09); upload de MP3 e My music ainda não testados logado | 2, 6 |
 
 Login (14) e Mistral (15) ficaram no fim porque dependem da reunião com o Joseph. Até lá, tudo é desenvolvido e testado localmente, com o seu e-mail em `ADMIN_EMAILS` fazendo papel de editor. **Nada que dependa de editor pode ir para produção antes do 14**, porque sem login ninguém vê o "+".
 
@@ -27,7 +29,6 @@ Soma estimada: ~20–27 dias de trabalho até 15/01. É apertado. Se faltar temp
 
 | RFC | O quê | Motivo |
 |-----|-------|--------|
-| [012](rfcs/012-music-albums.md) | Álbuns de música | Escopo indefinido (Joseph vai mandar vídeo) + custo de MP3. Só a opção fica reservada no "+" |
 | [007](rfcs/007-scope-v2.md) | Scope v2: membros verificados, categorias por IA, cache da Wikipedia | Ideia, sem data. Parte dela (papel de editor, pocket) já foi absorvida pelas RFCs 008/009 |
 | — | Migrar artigos e livros do Payload para o Convex | Decisão de 2026-11-30: convivem até o lançamento |
 | — | Information do livro como contexto do Mistral, analytics do artigo, chats salvos | Fora da v1 (RFCs 011, 009, 013) |
@@ -40,6 +41,7 @@ Soma estimada: ~20–27 dias de trabalho até 15/01. É apertado. Se faltar temp
 | [004](rfcs/004-scope-az-index.md) | Scope: índice A–Z com criação inline | Feito (2026-10-09) |
 | [005](rfcs/005-scope-generalization.md) | Índice replicado nas demais páginas | Feito (2026-10-09) |
 | [001](rfcs/001-mistral-api-key-quota.md) | Mistral: chave e cota | Substituída pela 015 (Joseph paga o plano e cria a env var) |
+| [012](rfcs/012-music-albums.md) | Álbuns de música | Substituída pela 016 (vídeos de 2026-12-04, entrou antes do lançamento) |
 | [006](rfcs/006-article-builder.md) | Construtor de artigos (textarea + markdown) | Substituída pela 009 (Lexical, pocket, decisões de 2026-11-30) |
 
 ## Decisões de arquitetura (2026-11-30)
