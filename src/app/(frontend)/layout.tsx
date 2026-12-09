@@ -14,6 +14,7 @@ import { DashboardDialog } from '@/features/dashboard/components/DashboardDialog
 import { LinkStackDialogGate } from '@/features/linkStack/components/LinkStackDialogGate'
 import { MistralDialog } from '@/features/mistral/components/MistralDialog'
 import { DictionaryDialog } from '@/features/dictionary/components/DictionaryDialog'
+import { MusicPlayer } from '@/features/music/components/MusicPlayer'
 import { Providers } from '@/providers'
 import { InitTheme } from '@/providers/Theme/InitTheme'
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
@@ -51,6 +52,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <LinkStackDialogGate />
           <MistralDialog />
           <DictionaryDialog />
+          <MusicPlayer />
           <Footer />
         </body>
       </html>

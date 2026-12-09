@@ -121,3 +121,39 @@ export const bookPageInputValidator = v.object({
   image: v.optional(cloudinaryImageValidator),
   caption: v.optional(v.string()),
 })
+
+// Badges (2026-12 week 1) -------------------------------------------------------------------
+
+// A link tile inside a badge: library content (article/book/album) or any link, with a cover.
+export const badgeItemInputValidator = v.object({
+  title: v.string(),
+  href: v.string(),
+  coverUrl: v.optional(v.string()),
+  coverPublicId: v.optional(v.string()),
+})
+
+// Music albums (RFC 016) --------------------------------------------------------------------
+
+export const albumMetaValidator = v.object({
+  publishedAt: v.optional(v.string()),
+  publisher: v.optional(v.string()),
+  language: v.optional(v.string()),
+  genre: v.optional(v.array(v.string())),
+  audience: v.optional(v.string()),
+  producers: v.optional(v.string()),
+  writers: v.optional(v.string()),
+})
+
+// Cloudinary audio asset (uploaded as resource_type `video`, which is how Cloudinary stores audio).
+export const cloudinaryAudioValidator = v.object({
+  url: v.string(),
+  publicId: v.string(),
+  duration: v.optional(v.number()), // seconds
+  bytes: v.optional(v.number()),
+})
+
+export const albumTrackInputValidator = v.object({
+  key: v.string(),
+  title: v.string(),
+  audio: v.optional(cloudinaryAudioValidator),
+})

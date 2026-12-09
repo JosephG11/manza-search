@@ -54,6 +54,7 @@ type ArticleEditorProps = {
 const CONTAINER_OPTIONS: { kind: PocketKind; label: string; description: string }[] = [
   { kind: 'article', label: 'Articles', description: 'Link Manza and existing articles' },
   { kind: 'book', label: 'Books', description: 'Books from the library' },
+  { kind: 'music', label: 'Music', description: 'Albums from Manza Studios' },
 ]
 
 const newKey = () => crypto.randomUUID().replace(/-/g, '').slice(0, 12)

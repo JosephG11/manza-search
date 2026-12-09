@@ -60,3 +60,12 @@ export async function resolveFiloRows(
     (a, b) => (order.get(a.id) ?? Infinity) - (order.get(b.id) ?? Infinity),
   )
 }
+
+// Folders use the same mixed-source lookup as pins and saves. Preserve empty
+// folders and their metadata instead of letting a single legacy ID break them all.
+export async function resolveFiloGroups<T extends { items: ContentRow[] }>(
+  groups: T[],
+  resolve: (rows: ContentRow[]) => Promise<FiloContent[]>,
+) {
+  return Promise.all(groups.map(async (group) => ({ ...group, items: await resolve(group.items) })))
+}

@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useEffect, useState } from 'react'
-import { BookOpen, FileText, Loader2, Plus, Search } from 'lucide-react'
+import { BookOpen, FileText, Loader2, Music, Plus, Search } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { cn } from '@/utilities/ui'
 import { MonzaBadge } from '@/features/monzaArticles/components/MonzaBadge'
@@ -21,7 +21,7 @@ type PocketDialogProps = {
 
 const SEARCH_DEBOUNCE_MS = 250
 
-function usePocketSearch(kind: PocketKind, query: string, enabled: boolean) {
+export function usePocketSearch(kind: PocketKind, query: string, enabled: boolean) {
   const [items, setItems] = useState<PocketItem[]>([])
   const [status, setStatus] = useState<'loading' | 'idle' | 'error'>('loading')
 
@@ -56,7 +56,7 @@ function usePocketSearch(kind: PocketKind, query: string, enabled: boolean) {
 }
 
 export function PocketThumb({ item, className }: { item: PocketItem; className?: string }) {
-  const Icon = item.kind === 'book' ? BookOpen : FileText
+  const Icon = item.kind === 'book' ? BookOpen : item.kind === 'music' ? Music : FileText
 
   return (
     <span

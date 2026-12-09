@@ -1,6 +1,6 @@
-import React, { Suspense } from 'react'
+import React from 'react'
 import PageClient from './page.client'
-import { IndexBrowser } from '@/features/indexBrowser/components/IndexBrowser'
+import { BadgeBoard } from '@/features/badges/components/BadgeBoard'
 import { SectionCarousel } from '@/features/carousel/components/SectionCarousel'
 import { Metadata } from 'next'
 
@@ -33,9 +33,7 @@ export default async function Page() {
 
           <SectionCarousel section="art" />
 
-          <Suspense>
-            <IndexBrowser section="art" />
-          </Suspense>
+          <BadgeBoard section="art" />
 
           <BottomMenu />
         </div>

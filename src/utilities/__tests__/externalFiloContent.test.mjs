@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { resolveFiloRows } from '../externalFiloContent.ts'
+import { resolveFiloGroups, resolveFiloRows } from '../externalFiloContent.ts'
 
 const mongoId = '507f1f77bcf86cd799439011'
 const convexId = 'j57c6d4v3n2b1m9x8z7k6p5q4r3s2t1v'
@@ -110,4 +110,40 @@ test('full book reads use the lower 50-item query cap', async () => {
   })
   assert.deepEqual(batches, [50, 1])
   assert.equal(result.length, 51)
+})
+
+test('folders preserve metadata, empty folders, mixed sources, and item ordering', async () => {
+  const folders = [
+    {
+      _id: 'folder-one',
+      name: 'Reading',
+      items: [
+        { contentId: convexId, contentType: 'article' },
+        { contentId: mongoId, contentType: 'article' },
+      ],
+    },
+    { _id: 'folder-two', name: 'Empty', items: [] },
+  ]
+  const loaders = {
+    loadPayload: async (type, ids) => {
+      ids.forEach((id) => assert.match(id, /^[a-f\d]{24}$/i))
+      return ids.map((id) => ({ id, type }))
+    },
+    loadConvex: async (type, ids) =>
+      ids.map((id) => ({ id, type: 'link', title: 'Manza', url: '/articles/example' })),
+  }
+  const result = await resolveFiloGroups(folders, (rows) => resolveFiloRows(rows, loaders))
+  assert.deepEqual(
+    result.map((folder) => [folder._id, folder.name]),
+    [
+      ['folder-one', 'Reading'],
+      ['folder-two', 'Empty'],
+    ],
+  )
+  assert.deepEqual(
+    result[0].items.map((item) => item.id),
+    [convexId, mongoId],
+  )
+  assert.deepEqual(result[1].items, [])
+  assert.deepEqual(await resolveFiloGroups([], async () => assert.fail('unexpected read')), [])
 })

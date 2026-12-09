@@ -58,6 +58,27 @@ function fromConvexBook(book: ConvexBookSummary): PocketItem {
   }
 }
 
+type ConvexAlbumSummary = {
+  _id: string
+  title: string
+  artistName: string
+  cover: { url: string } | null
+  updatedAt: number
+}
+
+function fromConvexAlbum(album: ConvexAlbumSummary): PocketItem {
+  return {
+    kind: 'music',
+    source: 'convex',
+    refId: album._id,
+    title: album.title,
+    thumbnail: album.cover?.url ?? null,
+    href: `/music/${album._id}`,
+    subtitle: album.artistName,
+    updatedAt: album.updatedAt,
+  }
+}
+
 async function searchPayload(kind: 'article' | 'book', query: string): Promise<PocketItem[]> {
   const payload = await getPayload({ config: configPromise })
   const where: Where | undefined = query ? { title: { like: query } } : undefined
@@ -140,7 +161,15 @@ export async function searchPocket(kind: PocketKind, query: string): Promise<Poc
             ),
             safe('payload books', () => searchPayload('book', term)),
           ]
-        : [],
+        : kind === 'music'
+          ? [
+              safe('convex albums', async () =>
+                (
+                  await fetchQuery(api.albums.searchPublished, { query: term, limit: MAX_RESULTS })
+                ).map(fromConvexAlbum),
+              ),
+            ]
+          : [],
   )
 
   return lists
@@ -158,67 +187,75 @@ export async function resolvePocketItems(items: ContainerItem[]): Promise<Pocket
   const payloadArticleIds = ids('article', 'payload')
   const payloadBookIds = ids('book', 'payload')
   const convexBookIds = ids('book', 'convex')
+  const convexAlbumIds = ids('music', 'convex')
   const payload =
     payloadArticleIds.length || payloadBookIds.length
       ? await getPayload({ config: configPromise })
       : null
 
-  const [convexArticles, payloadArticles, payloadBooks, convexBooks] = await Promise.all([
-    convexArticleIds.length
-      ? safe('resolve convex articles', async () =>
-          (await fetchQuery(api.articles.getPublishedSummaries, { ids: convexArticleIds })).map(
-            fromConvexArticle,
-          ),
-        )
-      : [],
-    payload && payloadArticleIds.length
-      ? safe('resolve payload articles', async () => {
-          const { docs } = await payload.find({
-            collection: 'articles',
-            where: { id: { in: payloadArticleIds } },
-            limit: payloadArticleIds.length,
-            depth: 1,
-            overrideAccess: false,
-            select: { title: true, slug: true, meta: true, updatedAt: true },
+  const [convexArticles, payloadArticles, payloadBooks, convexBooks, convexAlbums] =
+    await Promise.all([
+      convexArticleIds.length
+        ? safe('resolve convex articles', async () =>
+            (await fetchQuery(api.articles.getPublishedSummaries, { ids: convexArticleIds })).map(
+              fromConvexArticle,
+            ),
+          )
+        : [],
+      payload && payloadArticleIds.length
+        ? safe('resolve payload articles', async () => {
+            const { docs } = await payload.find({
+              collection: 'articles',
+              where: { id: { in: payloadArticleIds } },
+              limit: payloadArticleIds.length,
+              depth: 1,
+              overrideAccess: false,
+              select: { title: true, slug: true, meta: true, updatedAt: true },
+            })
+            return docs.map<PocketItem>((doc) => ({
+              kind: 'article',
+              source: 'payload',
+              refId: doc.id,
+              title: doc.title,
+              thumbnail: mediaUrl(doc.meta?.image),
+              href: doc.slug ? `/articles/${doc.slug}` : null,
+              subtitle: null,
+              updatedAt: Date.parse(doc.updatedAt),
+            }))
           })
-          return docs.map<PocketItem>((doc) => ({
-            kind: 'article',
-            source: 'payload',
-            refId: doc.id,
-            title: doc.title,
-            thumbnail: mediaUrl(doc.meta?.image),
-            href: doc.slug ? `/articles/${doc.slug}` : null,
-            subtitle: null,
-            updatedAt: Date.parse(doc.updatedAt),
-          }))
-        })
-      : [],
-    payload && payloadBookIds.length
-      ? safe('resolve payload books', async () => {
-          const { docs } = await payload.find({
-            collection: 'books',
-            where: { id: { in: payloadBookIds } },
-            limit: payloadBookIds.length,
-            depth: 1,
-            overrideAccess: false,
+        : [],
+      payload && payloadBookIds.length
+        ? safe('resolve payload books', async () => {
+            const { docs } = await payload.find({
+              collection: 'books',
+              where: { id: { in: payloadBookIds } },
+              limit: payloadBookIds.length,
+              depth: 1,
+              overrideAccess: false,
+            })
+            return docs.map(fromPayloadBook)
           })
-          return docs.map(fromPayloadBook)
-        })
-      : [],
-    convexBookIds.length
-      ? safe('resolve convex books', async () =>
-          (await fetchQuery(api.books.getPublishedSummaries, { ids: convexBookIds })).map(
-            fromConvexBook,
-          ),
-        )
-      : [],
-  ])
+        : [],
+      convexBookIds.length
+        ? safe('resolve convex books', async () =>
+            (await fetchQuery(api.books.getPublishedSummaries, { ids: convexBookIds })).map(
+              fromConvexBook,
+            ),
+          )
+        : [],
+      convexAlbumIds.length
+        ? safe('resolve convex albums', async () =>
+            (await fetchQuery(api.albums.getPublishedSummaries, { ids: convexAlbumIds })).map(
+              fromConvexAlbum,
+            ),
+          )
+        : [],
+    ])
 
   const byKey = new Map(
-    [...convexArticles, ...payloadArticles, ...payloadBooks, ...convexBooks].map((item) => [
-      `${item.kind}:${item.source}:${item.refId}`,
-      item,
-    ]),
+    [...convexArticles, ...payloadArticles, ...payloadBooks, ...convexBooks, ...convexAlbums].map(
+      (item) => [`${item.kind}:${item.source}:${item.refId}`, item],
+    ),
   )
 
   return items.flatMap((item) => {
@@ -249,4 +286,10 @@ export async function getConvexBooks(ids: string[]): Promise<Book[]> {
   return safe('convex books', async () =>
     (await fetchQuery(api.books.getPublished, { ids })).map(toPayloadBook),
   )
+}
+
+// Published Monza albums with their songs for AlbumCard / the album pop-up. Keeps `ids` order.
+export async function getConvexAlbums(ids: string[]) {
+  if (ids.length === 0) return []
+  return safe('convex albums', async () => await fetchQuery(api.albums.getPublished, { ids }))
 }

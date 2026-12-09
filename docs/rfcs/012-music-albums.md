@@ -1,6 +1,6 @@
 # RFC 012 — Álbuns de música (music)
 
-Status: Ideia · Prioridade: P3 (próxima semana) · Origem: reunião com Joseph em 2026-11-20 · Depende de: RFC 008
+Status: Substituída pela RFC 016 · Prioridade: P3 (próxima semana) · Origem: reunião com Joseph em 2026-11-20 · Depende de: RFC 008
 
 ## Contexto
 Terceira opção do botão "+". Joseph pediu para "deixar espaço" agora e detalhar na semana seguinte.

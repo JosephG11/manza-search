@@ -32,7 +32,7 @@ export type VideoWithType = ExternalContent & {
   type: 'video'
 }
 
-type TabsNames = 'pin' | 'save' | 'history' | 'lists'
+type TabsNames = 'pin' | 'save' | 'history' | 'lists' | 'music'
 
 export type FiloContent =
   | ArticleWithType
