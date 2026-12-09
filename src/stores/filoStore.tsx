@@ -2,7 +2,7 @@
 
 import { create } from 'zustand'
 
-export type SectionOptions = 'pin' | 'save' | 'history' | 'lists'
+export type SectionOptions = 'pin' | 'save' | 'history' | 'lists' | 'music'
 
 export type FiloActions = {
   setOpen: (open: boolean) => void

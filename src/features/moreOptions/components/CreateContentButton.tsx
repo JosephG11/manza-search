@@ -9,11 +9,10 @@ import { MOMenuButton } from './MOMenuButton'
 
 type CreateOption = { label: string; href?: string; hint?: string }
 
-// Music is reserved but disabled until after launch (RFC 012).
 const OPTIONS: CreateOption[] = [
   { label: 'Create article', href: '/articles/new' },
   { label: 'Create book', href: '/books/new' },
-  { label: 'Create music album', hint: 'Coming soon' },
+  { label: 'Create music album', href: '/music/new' },
 ]
 
 // QuiG "+" (Create): only editors (`@monza.com` or ADMIN_EMAILS) see it (RFC 008).

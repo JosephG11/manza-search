@@ -15,7 +15,7 @@ export function IndexTableOfContent({ active, letters = INDEX_LETTERS }: IndexTa
   const pathname = usePathname()
 
   function selectLetter(letter: IndexLetter) {
-    router.replace(`${pathname}?letter=${letter}`, { scroll: false })
+    router.replace(`${pathname}?letter=${encodeURIComponent(letter)}`, { scroll: false })
   }
 
   return (

@@ -1,6 +1,7 @@
 import { defineSchema, defineTable } from 'convex/server'
 import { v } from 'convex/values'
 import {
+  albumMetaValidator,
   articleAuthorValidator,
   articleSectionTypeValidator,
   articleSidebarLinkValidator,
@@ -8,6 +9,7 @@ import {
   bookShopValidator,
   articleSourceValidator,
   cityValidator,
+  cloudinaryAudioValidator,
   cloudinaryImageValidator,
   containerItemKindValidator,
   containerItemValidator,
@@ -184,6 +186,7 @@ export default defineSchema({
     .index('by_author', ['authorId', 'updatedAt'])
     .index('by_status_updated', ['status', 'deletedAt', 'updatedAt'])
     .index('by_status_letter', ['status', 'deletedAt', 'letter', 'titleLower'])
+    .index('by_status_published', ['status', 'deletedAt', 'publishedAt'])
     .searchIndex('search_title', { searchField: 'title', filterFields: ['status', 'deletedAt'] }),
   articleSections: defineTable({
     articleId: v.id('articles'),
@@ -225,4 +228,57 @@ export default defineSchema({
     image: v.optional(cloudinaryImageValidator),
     caption: v.optional(v.string()),
   }).index('by_book_order', ['bookId', 'order']),
+  // Badges (2026-12 week 1): editor-curated boxes of link tiles on the section pages (IMG,
+  // LIT, Sound, Art, Travel, H&W). They replace the A–Z index there; Scope keeps the index.
+  badges: defineTable({
+    section: indexSectionValidator,
+    title: v.string(),
+    order: v.number(),
+    createdBy: v.id('users'),
+    updatedAt: v.number(),
+  }).index('by_section_order', ['section', 'order']),
+  badgeItems: defineTable({
+    badgeId: v.id('badges'),
+    title: v.string(),
+    href: v.string(),
+    coverUrl: v.optional(v.string()),
+    coverPublicId: v.optional(v.string()),
+    order: v.number(),
+    createdBy: v.id('users'),
+  }).index('by_badge_order', ['badgeId', 'order']),
+  // Music albums (RFC 016), created in Manza Studios like books.
+  albums: defineTable({
+    title: v.string(),
+    titleLower: v.string(),
+    authorId: v.id('users'),
+    artistName: v.string(),
+    cover: v.optional(cloudinaryImageValidator), // album card
+    popupCover: v.optional(cloudinaryImageValidator), // image on top of the album pop-up
+    information: v.optional(v.string()), // "RI" (readers information); future Mistral context
+    meta: v.optional(albumMetaValidator),
+    shop: v.optional(bookShopValidator),
+    status: contentStatusValidator,
+    updatedAt: v.number(),
+    publishedAt: v.optional(v.number()),
+    deletedAt: v.optional(v.number()),
+  })
+    .index('by_author', ['authorId', 'updatedAt'])
+    .index('by_status_updated', ['status', 'deletedAt', 'updatedAt'])
+    .searchIndex('search_title', { searchField: 'title', filterFields: ['status', 'deletedAt'] }),
+  albumTracks: defineTable({
+    albumId: v.id('albums'),
+    key: v.string(),
+    order: v.number(),
+    title: v.string(),
+    audio: v.optional(cloudinaryAudioValidator),
+  }).index('by_album_order', ['albumId', 'order']),
+  // "My music" in Filo: songs a user saved (D) or whole albums (DL), by reference.
+  savedTracks: defineTable({
+    userId: v.id('users'),
+    albumId: v.id('albums'),
+    trackKey: v.string(),
+    savedAt: v.number(),
+  })
+    .index('by_user_savedAt', ['userId', 'savedAt'])
+    .index('by_user_album_track', ['userId', 'albumId', 'trackKey']),
 })

@@ -1,5 +1,6 @@
 import TitleBar from '@/blocks/article-blocks/TitleBar'
-import { getConvexBooks, getPayloadBooks, resolvePocketItems } from '../server'
+import { AlbumCardList } from '@/features/music/components/AlbumCard'
+import { getConvexAlbums, getConvexBooks, getPayloadBooks, resolvePocketItems } from '../server'
 import type { ContainerItem } from '../types'
 import { ArticleRefCard } from './ArticleRefCard'
 import { BookCardList } from './BookCardList'
@@ -15,14 +16,18 @@ type ContainerSectionViewProps = {
 // content updates every article that shows it (reference, not copy).
 export async function ContainerSectionView({ id, label, items }: ContainerSectionViewProps) {
   const books = items.filter((item) => item.kind === 'book')
-  const others = items.filter((item) => item.kind !== 'book')
+  const albumIds = items
+    .filter((item) => item.kind === 'music' && item.source === 'convex')
+    .map((item) => item.refId)
+  const others = items.filter((item) => item.kind !== 'book' && item.kind !== 'music')
   const idsFrom = (source: ContainerItem['source']) =>
     books.filter((item) => item.source === source).map((item) => item.refId)
 
-  const [resolved, payloadBooks, convexBooks] = await Promise.all([
+  const [resolved, payloadBooks, convexBooks, albums] = await Promise.all([
     resolvePocketItems(others),
     getPayloadBooks(idsFrom('payload')),
     getConvexBooks(idsFrom('convex')),
+    getConvexAlbums(albumIds),
   ])
 
   // Keep the order the editor chose.
@@ -33,12 +38,13 @@ export async function ContainerSectionView({ id, label, items }: ContainerSectio
     <ContainerLayout
       id={id}
       title={<TitleBar title={label} />}
-      isEmpty={resolved.length === 0 && orderedBooks.length === 0}
+      isEmpty={resolved.length === 0 && orderedBooks.length === 0 && albums.length === 0}
     >
       {resolved.map((item) => (
         <ArticleRefCard key={`${item.source}:${item.refId}`} item={item} />
       ))}
       {orderedBooks.length > 0 && <BookCardList books={orderedBooks} />}
+      {albums.length > 0 && <AlbumCardList albums={albums} />}
     </ContainerLayout>
   )
 }
